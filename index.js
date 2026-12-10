@@ -82,6 +82,16 @@ export default {
       });
     }
 
+    if (path === "/ping" || path === "/health") {
+      if (request.method === "HEAD") {
+        return new Response(null, {
+          status: 200,
+          headers: { "Cache-Control": "no-store" },
+        });
+      }
+      return json({ status: "ok", uptime: Math.floor(process.uptime()) });
+    }
+
     let m = path.match(/^\/map\/(\d+)\/?$/);
     if (m) {
       const anilistId = m[1];
